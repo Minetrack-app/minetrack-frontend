@@ -30,4 +30,8 @@ export class RentalsApi extends BaseApi {
     rejectRequest(id, rejectionReason = '') {
         return this.http.patch(`${RENTALS_PATH}/${id}/reject`, { rejectionReason });
     }
+
+    completeRequest(id) {
+        return this.http.patch(`${RENTALS_PATH}/${id}/complete`);
+    }
 }

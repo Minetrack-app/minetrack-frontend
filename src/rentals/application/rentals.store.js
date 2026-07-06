@@ -168,10 +168,7 @@ const useRentalsStore = defineStore('rentals', () => {
 
         try {
             const resolvedAt = new Date().toISOString();
-            await api.patchRequest(requestId, {
-                status: 'Completed',
-                resolvedAt
-            });
+            await api.completeRequest(requestId);
             await equipmentApi.patchMachine(request.machineId, { status: 'Available' });
 
             const index = requests.value.findIndex(item => item.id === requestId);
